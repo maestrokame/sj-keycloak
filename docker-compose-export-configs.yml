@@ -1,0 +1,6 @@
+services:
+  keycloak-export:
+    image: quay.io/keycloak/keycloak:26.3.2
+    entrypoint: [ "/opt/keycloak/bin/kc.sh", "export", "--dir", "/opt/keycloak/exports", "--realm", "master", "--users", "skip" ]
+    volumes:
+      - ./exports:/opt/keycloak/exports
